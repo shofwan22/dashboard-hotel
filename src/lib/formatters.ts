@@ -1,4 +1,4 @@
-import type { OrderStatus, PaymentStatus } from '../types/order';
+import type { OrderStatus, PaymentStatus, ServiceType } from '../types/order';
 
 export function formatCurrency(amount: number): string {
   return new Intl.NumberFormat('en-US', {
@@ -21,34 +21,74 @@ export function formatDateTime(isoString: string): string {
   }).format(date);
 }
 
-export function getStatusBadgeVariant(status: OrderStatus): string {
+export function getStatusBadgeVariant(status: OrderStatus, isSlaBreached: boolean = false): string {
+  if (isSlaBreached) {
+    return 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/40 dark:text-rose-400 dark:border-rose-800';
+  }
+  
   switch (status) {
     case 'New':
-      return 'bg-blue-100 text-blue-800 dark:bg-blue-950/70 dark:text-blue-300 border-blue-200 dark:border-blue-800';
+      return 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-400 dark:border-blue-800';
     case 'Acknowledged':
-      return 'bg-purple-100 text-purple-800 dark:bg-purple-950/70 dark:text-purple-300 border-purple-200 dark:border-purple-800';
-    case 'In Progress':
-      return 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border-amber-200 dark:border-amber-800';
-    case 'Completed':
-      return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800';
-    case 'Cancelled':
-      return 'bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300 border-rose-200 dark:border-rose-800';
     case 'Pending Approval':
-      return 'bg-orange-100 text-orange-800 dark:bg-orange-950/70 dark:text-orange-300 border-orange-200 dark:border-orange-800';
+      return 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-400 dark:border-amber-800';
+    case 'In Progress':
+      return 'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/40 dark:text-indigo-400 dark:border-indigo-800';
+    case 'Completed':
+      return 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-800';
+    case 'Cancelled':
+      return 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/40 dark:text-rose-400 dark:border-rose-800';
     default:
-      return 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200';
+      return 'bg-slate-50 text-slate-700 border-slate-200 dark:bg-slate-900 dark:text-slate-400 dark:border-slate-800';
   }
 }
 
 export function getPaymentBadgeVariant(status: PaymentStatus): string {
   switch (status) {
     case 'Paid':
-      return 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800';
+      return 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-800';
     case 'Pending':
-      return 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400 border-amber-200 dark:border-amber-800';
+      return 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-400 dark:border-amber-800';
     case 'Failed':
-      return 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-400 border-rose-200 dark:border-rose-800';
+      return 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/40 dark:text-rose-400 dark:border-rose-800';
     default:
-      return 'bg-slate-100 text-slate-700';
+      return 'bg-slate-50 text-slate-700 border-slate-200';
+  }
+}
+
+export function getServiceColor(service: ServiceType): string {
+  switch (service) {
+    case 'Room Service':
+      return '#487b57'; // Forest Green
+    case 'Housekeeping':
+      return '#e8a068'; // Warm Peach
+    case 'Spa & Massage':
+      return '#76c7c0'; // Soft Turquoise
+    case 'Laundry':
+      return '#c48b9f'; // Dusty Rose
+    case 'Extra Bed':
+      return '#d4a359'; // Warm Gold
+    default:
+      return '#4f46e5'; // Brand Indigo
+  }
+}
+
+export function getBadgeVariant(status: string): 'blue' | 'amber' | 'indigo' | 'emerald' | 'rose' | 'slate' {
+  switch (status) {
+    case 'New':
+      return 'blue';
+    case 'Acknowledged':
+    case 'Pending Approval':
+      return 'amber';
+    case 'In Progress':
+      return 'indigo';
+    case 'Completed':
+    case 'Paid':
+      return 'emerald';
+    case 'Failed':
+    case 'Cancelled':
+      return 'rose';
+    default:
+      return 'slate';
   }
 }
